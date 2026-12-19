@@ -1,0 +1,211 @@
+[hidden]{display:none!important}
+body{background:#f6f3ef;color:#352c32;--dark:#48233e;--accent:#813253;--pale:#f9eee7;font:15px/1.58 "Microsoft YaHei",sans-serif}
+header{border:0;background:var(--dark)}
+nav{padding:14px 0}nav i{color:#ffa76f;margin:0 6px}nav span{color:#ffddbf}
+main{padding-top:22px}main,nav{width:min(1190px,94vw)}
+h1{font:700 clamp(25px,3vw,32px)/1.32 "Microsoft YaHei",sans-serif;letter-spacing:0}
+h2{font-size:21px}h3{margin-top:18px}.row>h1,.row>h2{margin:0}
+#recent{max-width:310px}.lead{margin-bottom:18px}
+.grid{grid-template-columns:minmax(340px,35%) minmax(0,1fr);gap:20px}
+section{padding:22px;background:#fff;border:1px solid #e5ded7;border-radius:15px;box-shadow:0 4px 14px #39231104}
+button,.btn,input,select,textarea{border-radius:9px}
+button,.btn{padding:9px 15px}input,textarea,select{padding:8px 10px}
+input,select,textarea{margin-top:4px}input[type=checkbox]{margin:0 5px 0 0}
+#introCard{background:#542541;color:white;padding:17px 22px;margin-bottom:12px}
+#introCard p{margin:9px 0 0;color:#ffe4ce;font-size:14px}
+#introCard button{font-size:14px;background:#ffdcac;color:#542541;border:0}
+#editor label{margin:8px 0 0}#editor details{margin:12px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px}
+#editor #create{width:100%;font-size:16px;margin:0 0 8px}
+#preview{padding:26px}#preview h2{font-size:27px;margin:9px 0 18px}
+#budgetBoard{background:#4a223e;color:#fff;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);padding:20px}
+#budgetBoard small{color:#f5d5cd}#budgetBoard b{display:block;font-size:24px;color:#ffda98}
+#estimate{margin:14px 0;padding:14px}#draftAgenda,#schedule table,#agenda table{margin:10px 0 16px}
+td:first-child:is(#draftAgenda td,#schedule td,#agenda td){white-space:nowrap;font-variant-numeric:tabular-nums}
+#draftAgenda td:first-child,#schedule td:first-child,#agenda td:first-child{font-weight:600;color:var(--accent);white-space:nowrap}
+#mobileEstimate{display:none}#poster{max-width:305px;margin:18px auto 0}
+#link{font-size:13px;margin:12px 0 6px;user-select:all;color:var(--accent)}#heading{margin-top:14px;font-size:24px}
+#people,#summary{border-top:4px solid #cc6641}#metrics{margin:14px 0}
+#steps,#copy{padding:12px 16px;color:#673627}#lookup label:first-child{flex:1}#lookup label:last-child{width:32%}
+#tickets{max-height:440px;overflow:auto}#tickets td small{display:block;font-size:12px;white-space:normal;font-weight:400}
+#tickets tr:hover{background:#fffbf6}
+#early{padding:10px 0;color:var(--accent)}#early button{font-size:13px}
+#end,#agenda,#history,#backupBox,#restoreBox{border-top:1px solid #eee4de;padding:12px 0 4px;margin-top:9px}
+#end summary,summary{font-weight:600}
+#plan,#schedule,#prep,#copy{margin-top:14px}#copy,#prep{background:#f9f6f1;padding:16px;border-radius:10px}
+#admin{display:flex;flex-direction:column}#summary{width:min(100%,810px);margin:0 auto 22px;order:-1;padding:30px}
+#summary h1{margin:14px 0}#summary .three{margin:18px 0}#summary h2{margin:0}
+#guest{margin:auto}#guest h1{font:700 27px/1.4 "Microsoft YaHei",sans-serif}
+#guest .two{gap:28px;padding:25px}#guest #where{white-space:pre-line;margin:0;font-size:16px}
+#guest #cover{margin:0 auto;position:sticky;top:14px}
+#connection,#stale{color:#963515;font-weight:600}#inbox article{padding:18px;background:#faf3eb}
+#inbox h2{color:#4c2040}#inbox small{display:block}
+#inbox #cancel{font-size:14px;margin:8px 0}#inbox .proof{margin-bottom:3px}
+#guest .notice{background:#fff1d7;border:1px solid #f3d294;margin:10px 0}
+.notice p{margin:6px 0;color:#753419}.foot{margin:14px 0}
+#history p,#agenda p{margin-top:10px}#guest summary{padding:3px 0}
+#rating{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}#rating button{padding:8px;font-size:14px}
+#rating [aria-pressed=true]{background:#236455;color:white}#recovery{display:block;font:600 16px/2 monospace;user-select:all}
+#recovery:not(:empty){background:var(--pale);padding:10px}
+#backupBox p,#restoreBox small{margin:10px 0}
+#station{max-width:550px;margin:5vh auto}#station h1{margin:15px 0}#station button{margin:12px 0}
+#station input,#inviteCode{font:600 21px/1.5 Consolas,monospace;letter-spacing:1px}
+#station small{display:block;margin-top:20px}#inviteBox p{margin:10px 0}
+#stationLink,#inviteCode{user-select:all;color:var(--accent)}
+#inviteBox summary{margin-bottom:10px}
+@media(min-width:1000px) and (max-height:880px){
+ nav{padding:10px 0}main{padding-top:14px}.lead{margin-bottom:12px}
+ #introCard{padding:10px 20px}#introCard p{margin-top:4px}
+ #editBox{padding:14px 20px}#editor label{margin-top:5px}
+ #editor input,#editor select{padding:6px 9px}
+ #editor details{margin:9px 0}
+}
+@media(max-width:950px){
+ .grid{grid-template-columns:minmax(310px,37%) minmax(0,1fr);gap:12px}
+ section,#preview{padding:15px}#tickets button{padding:6px}#guest .two{gap:18px;padding:18px}
+}
+@media(max-width:780px){
+ main{padding-top:12px}.grid{display:flex;flex-direction:column;gap:0}.grid>div{width:100%}
+ #workspace:has(#event:not([hidden])) #desk{order:-1}#recent{order:3;max-width:none}.lead{gap:8px}.lead .btn{margin-left:auto;padding:7px}
+ #guest .two{padding:15px}#guest #cover{max-height:340px;position:static}#guest .guestFlow{font-size:15px}
+ #guest .consent{font-weight:400}#guestStatus{font-size:13px}#inbox article,#guest .notice{padding:13px}
+ #guest h1{font-size:23px!important}#journey span{font-size:12px}#tickets td,#tickets th{font-size:12px}#tickets td:nth-child(2){font-size:14px}
+ #tickets td small{display:none}#tickets button{font-size:13px;padding:5px}#lookup label:last-child{width:40%}
+ #summary{padding:16px}#summary .three{grid-template-columns:repeat(3,1fr);gap:4px}#summary article{padding:8px}
+ #mobileEstimate{display:block;margin:8px 0;color:var(--accent)}#budgetBoard{padding:12px}#budgetBoard b{font-size:19px}
+ #prep label{font-size:13px}#draftAgenda td,#schedule td,#agenda td{padding:8px 3px;font-size:13px}
+}
+@media print{
+ footer,#msg,.noprint,header,button{display:none!important}
+ #admin{display:block}#summary{padding:0;width:100%;box-shadow:none;border:0}
+ #summary .three{grid-template-columns:repeat(3,1fr)}
+ @page{size:A4;margin:16mm}
+}
+#msg.fieldSummary{position:static}
+#pickMap .locQuery:focus-visible,#guestMap .locQuery:focus-visible{outline-offset:1px}
+#mapSection .row h2{margin:0;font-size:20px}
+#guest h3#where{margin-top:4px}
+#guest .mapStatus:not(:empty){margin:4px 0}
+[aria-invalid=true]{border:2px solid #b44223!important;outline-color:#b44223!important}
+.errorHint{display:block;margin:4px 0 0;color:#a52f16;font-weight:600;font-size:13px;line-height:1.5}
+#editor .pinRow,.mapActions,.mapTop,.matches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#editor .pinRow{margin:10px 0 4px}
+#pick{padding:7px 10px}#pinLabel{flex:1}
+#preview{padding:19px 22px}#preview #draftTitle{font-size:20px;margin:6px 0 12px}
+#mapSection{border-bottom:1px solid #efe7df;margin-bottom:14px;padding-bottom:13px}
+.mapTop{margin:10px 0}.mapTop input{min-width:0;flex:1;margin:0;width:100%}
+#guest .mapTop button,#guest .mapActions button,#guest .matches button,#guest .again{width:auto;margin:0}
+.mapBox{height:clamp(245px,33vh,350px);border:1px solid #cacac1;position:relative;background:#eeece7;border-radius:11px;overflow:hidden}
+.mapBox canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.mapBox canvas:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tools{position:absolute;right:8px;top:8px;display:grid;gap:4px}
+body .mapBox .tools button,#guest .mapBox .tools button{width:40px;margin:0;min-height:39px;padding:0;background:white;border:1px solid #ccc;color:#4c2040;box-shadow:0 2px 6px #38233214;font-size:20px}
+body .mapBox .tools .focus,#guest .mapBox .tools .focus{font-size:13px}
+.mapCredit{position:absolute;bottom:0;right:0;background:#ffffffdf;padding:1px 6px;font-size:10px;pointer-events:none}
+.tip{display:block;margin:8px 0 2px}.mapStatus,.distance{font-size:14px;color:#934824}
+.pinText{font-weight:600;color:#195b4d;font-size:14px;margin:4px 0}
+#pickMap .pinText{display:inline}#pickMap .mapActions{display:inline-block;margin-left:8px}
+#pickMap .clearPin{font-size:13px;padding:4px 8px}#pickMap>small:last-child{display:block;margin-top:5px}
+.distance:empty{display:none}.distance{margin:8px 0}
+.matches button{font-size:13px;padding:6px 9px;margin-bottom:6px}
+#directions{background:#f5f4ee;margin:10px 0;padding:10px 12px;border-radius:9px}
+#directions summary{color:#205e51}#directions .mapBox{height:285px}
+#directions .mapActions{gap:6px}#directions .mapActions>*{font-size:14px;padding:9px 10px}
+#guestMap>small:last-child{display:block;margin-top:10px}
+#guest .consent{font-size:14px}
+#guest .proof strong{font-family:Consolas,monospace}
+#retryLoad{margin:8px 0}
+#preview #budgetBoard{padding:14px 17px}
+#preview #estimate{margin:10px 0}
+#introCard{padding:14px 20px}#introCard h2{font-size:18px}
+#introCard p{margin-top:4px;font-size:13px}
+#inviteBox:not([open]) #inviteCode{display:none}
+@media(max-width:780px){
+ #preview{padding:14px}#mapSection h2{font-size:18px}
+ #pinLabel{min-width:140px}#guest #where{font-size:15px}
+ #guest .mapBox{height:260px}#guestMap .mapTop{gap:4px}#guestMap .locQuery{font-size:14px}
+ #guestMap .mapActions>*{font-size:13px;padding:9px 7px}
+ #guestMap .pinText{font-size:13px}
+ #guest .mapTop input{width:0}
+ #directions{padding:8px}#guest #cover{max-width:100%}
+ #admin .pair>*{min-width:0}#editor input{min-width:0}
+ #mapSection{scroll-margin-top:75px}
+}
+/* Native controls and application surfaces follow the operating system. */
+:root{color-scheme:light dark}
+#msg{position:static}
+:focus-visible{outline:3px solid #a54415;outline-offset:3px}
+:is(input,select,textarea,button,a,summary,canvas){scroll-margin-block:65px}
+#guest .two>*,.grid>*,.row>*,#admin,#desk,#side,.mapBox,.pair>*{min-width:0}
+#poster{width:min(100%,305px)}
+#guest #cover{object-fit:contain}
+#tickets button{min-width:44px}
+@media screen and (max-width:780px){
+ input:not([type=checkbox]),select,textarea{min-height:44px;font-size:16px}
+ summary{padding-block:10px}
+ button,.btn,#pickMap .clearPin,.matches button{min-height:44px}
+ #guest .mapBox .tools button,body .mapBox .tools button{width:44px;min-height:44px}
+ #tickets table{table-layout:fixed}
+ #tickets td:last-child{white-space:normal}
+ #tickets td:nth-child(2){font:600 13px Consolas,monospace}
+ #tickets th:nth-child(2){width:22%}
+ #tickets td small{display:none}
+ #journey span{min-width:0;font-size:11px}
+ #guest #journey span:nth-child(4){flex:1.85}
+ #guest .guestFlow{min-width:0}
+ #guest .two{grid-template-columns:minmax(0,1fr)}
+ .ticketView{max-height:90dvh;overflow:auto;padding:17px}
+ .mapActions>*{max-width:100%}
+}
+@media screen and (max-width:360px){
+ nav{letter-spacing:0}nav b{font-size:16px}nav span{font-size:10px}
+ #guest .two,section,#preview{padding:12px}
+ #guest #journey span{white-space:normal;line-height:1.4}
+ #guest #journey span:nth-child(4){flex:2}
+ #guest .mapCredit{font-size:9px}
+ #budgetBoard{gap:6px}#preview #budgetBoard{padding:10px}
+ #budgetBoard b{font-size:16px}
+ #admin .pair{gap:7px}#editor input,#editor select{padding:8px 4px;font-size:14px}
+ #guest #rating button{font-size:13px}
+ #guest .proof strong{font-size:29px}
+ #tickets td,#tickets th{font-size:11px;padding:6px 1px}
+ #tickets button{padding:5px 2px}
+ #schedule td,#draftAgenda td,#agenda td{font-size:12px}
+ #metrics{gap:4px}#metrics article{padding:8px 4px}
+ #lookup{gap:6px}#lookup input,#lookup select{padding:8px 4px;font-size:14px}
+}
+@media screen and (prefers-color-scheme:dark){
+ body{--accent:#ffb3d2;--dark:#402237;--pale:#402e38;background:#18151a;color:#faf2ed}
+ header{background:#301b2c}
+ section,.ticketView{background:#252128;color:#faf2ed;border-color:#514651}
+ input,select,textarea{background:#19171d;color:#fff7f3;border-color:#887786}
+ input::placeholder,textarea::placeholder{color:#bdb2bd}
+ p,small,.muted,th,#live{color:#d6cbd4}
+ button,.btn{background:#9b345d;color:white;border-color:#ef95b6}
+ button.alt,.btn.alt,.alt{background:#332935;color:var(--accent);border-color:#96788b}
+ #introCard{background:#4b263e}#introCard p{color:#f6d4df}
+ #prep,#copy,#inbox article,#directions{background:#342d34;color:#fae9dd}
+ #steps,#metrics article,#counts,#remaining,#inbox h2{color:#ffdfc0}
+ #metrics article:last-child,#budgetBoard{background:#572640}
+ #journey span{color:#c8bdc7;border-color:#746673}
+ #journey .done,.pinText,#directions summary{color:#80e4c0;border-color:#80e4c0}
+ #journey .now{color:#ffb7d3;border-color:#ff8fb2}
+ #guest .notice,#msg,#estimate.short{background:#4a2e23;color:#ffdfb0!important;border-color:#db945c}
+ #mobileEstimate,.notice p,.mapStatus,.distance,#connection:not(:empty),#stale{color:#ffc894}
+ .errorHint{color:#ffad9c}
+ [aria-invalid=true]{border-color:#ff9d87!important;outline-color:#ff9d87!important}
+ .mapBox{background:#262e36;border-color:#746779}
+ .mapCredit{background:#201d24ea;color:#fff}
+ body .mapBox .tools button,#guest .mapBox .tools button{background:#362838;color:#ffebf6;border-color:#b693ac}
+ #tickets tr:hover{background:#42303f}
+ #rating [aria-pressed=true]{background:#185f50;border-color:#81e9c4}
+ hr,th,td,#end,#agenda,#history,#backupBox,#restoreBox,#mapSection{border-color:#554955}
+ :is(button,a,input,select,textarea,summary,canvas):focus-visible{outline:3px solid #ffd078;outline-offset:2px}
+ .mapBox canvas:focus-visible{outline-offset:-4px}
+}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;color:#231d23}
+ #summary{background:white;print-color-adjust:exact}
+}
+

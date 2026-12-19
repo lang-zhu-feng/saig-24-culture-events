@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巷里 · 文化活动</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/screen.css"></head><body>
+<header><nav><b>巷里 <i> / </i> 文化活动</b><span>江岸　JIANG’AN　 ·　24</span></nav></header>
+<main><div hidden id="assetError" role="alert">页面资源未载入，请检查与主办电脑的连接。<button onclick="location.reload()">重新加载</button></div><div id="msg" role="status" hidden></div>
+<section id="station">
+<span class="pill">本机 · 现场核验席</span><h1 id="eventName">领取本场核验权限</h1>
+<p id="place">请在主办电脑的独立浏览器配置中打开本页。向主办人领取 20 位一次性授权码，10 分钟内输入。授权后输入六位凭证，核对昵称再签到。本席无权浏览名单。</p>
+<button class="alt" id="reconnect" hidden>重新连接核验席</button><form id="claim" hidden><label>授权码<input id="token" type="password" required maxlength="20" autocomplete="off"></label><button>领取授权</button></form>
+<form id="find" hidden><label>当面核对六位凭证<input id="tail" autocomplete="off" required maxlength="6" pattern="[0-9a-fA-F]{6}"></label><button>核对凭证</button></form>
+<article hidden id="match"></article><small>仅用于本场核验。请勿拍摄或公开展示。离开前请主办方收回授权。</small>
+</section></main><script onerror="document.getElementById('assetError').hidden=false" src="/ui.js"></script><script>
+id=new URLSearchParams(location.search).get('desk')
+let work=false
+function clearMatch(){$('match').hidden=true;put('match','')}
+function bind(data){
+ current=data
+ txt('eventName',data.title)
+ txt('place',data.date.replace('T',' ')+' · '+data.place+' · 第 '+data.v+' 版')
+ $('claim').hidden=true;$('find').hidden=false
+}
+async function refreshDesk(){
+ if(work)return
+ work=true;$('reconnect').hidden=true
+ try{
+   const data=await api('station',{id})
+   if(data.v!==current?.v)clearMatch()
+   bind(data)
+ }catch(e){
+   if(!e.fields||e.service){say('连接中断，请重新连接核验席。');$('reconnect').hidden=false}
+   else if(current||!e.message.includes('有效授权码'))say(e.message)
+   current=null;clearMatch();$('claim').hidden=false;$('find').hidden=true
+ }finally{work=false}
+}
+$('claim').onsubmit=e=>{e.preventDefault();run(async()=>{
+ const code=$('token').value.trim()
+ if(!/^[0-9a-f]{20}$/i.test(code))return showIssues($('claim'),{token:'请输入 20 位授权码，仅含数字和 A 至 F。'})
+ try{bind(await api('claim',{id,code}));say('授权成功，下一步核对参加人的六位凭证。')}
+ catch(e){fieldFailure($('claim'),e,'token')}finally{$('token').value=''}
+})}
+$('tail').oninput=clearMatch
+$('find').onsubmit=e=>{e.preventDefault();run(async()=>{
+ clearMatch()
+ const tail=$('tail').value
+ if(!/^[0-9a-f]{6}$/i.test(tail))return showIssues($('find'),{tail:'请填写六位凭证，仅含数字和 A 至 F。'})
+ let r
+ try{r=await api('lookup',{id,v:current.v,tail})}catch(e){return fieldFailure($('find'),e,'tail')}
+ if(tail!==$('tail').value)return
+ put('match','<h2>'+esc(r.nick)+' · '+esc(r.tail)+'</h2>'+(r.arrived?'已签到 · '+stamp(r.arrived):'<button id="verify">确认本人到场</button>'))
+ $('match').hidden=false
+ if(!r.arrived)$('verify').onclick=()=>run(async()=>{
+   if(!confirm('本人昵称与六位凭证一致，确认签到？'))return
+   const done=await api('verify',{id,v:r.v,tail,ticket:r.ticket})
+   $('tail').value='';txt('match','已签到 · '+stamp(done.arrived)+'，可核验下一位。')
+ })
+})}
+$('reconnect').onclick=()=>run(refreshDesk)
+refreshDesk();setInterval(()=>{if(!document.hidden&&current)refreshDesk()},2400)
+</script></body></html>

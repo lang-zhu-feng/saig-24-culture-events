@@ -1,0 +1,7 @@
+第24题「巷里」实操。62.40 秒，1280×720，15 fps，H.264 yuv420p，无声。使用两个相互独立的 Edge 浏览器会话和临时 SQLite 库。主办人由本机浏览器持有管理权，参加人免注册。画面已隐藏报名二维码区域、报名链接和票号。本题没有账号密码登录页。
+
+00–18 秒　输入江岸速写活动，地图查找并点选公开入口，固定费增加 30 元，预算从 120 补至 150 元，生成方案及海报。web08/map.js 的 streetMap.create、web08/host.js 的 estimate、editor.onsubmit、loadAdmin → app.py 的 api /create、/admin、/poster 与 spec、poster → events、versions、submissions。
+18–41 秒　独立参加人会话填昵称、同意用途并报名，手选起点测距，自动提醒到达后确认已读。web08/guest.js 的 personal、refresh、display → app.py 的 /join、/view、schedule、deliver 和 ledger.py 的 personal_action /read → tickets、inbox。
+41–52 秒　主办页看到已读回执，当面核验操作后参加页自动显示已签到并提交反馈。web08/host.js 的 checkIn、drawRows → app.py 的 /arrive 和 ledger.py 的 /feedback → tickets.arrived、ticket_extra。
+52–62 秒　支出 98 元，填写匿名观察，结束并刷新。web08/host.js 的 end.onsubmit、report → app.py 的 /end、/admin 和 ledger.py 的 closeout → events.report。
+实测 1 名报名、1 名已读、1 名到场，刷新后仍显示到场率 100%。独立复验另验证服务重启恢复。视频不含版本发布信息。

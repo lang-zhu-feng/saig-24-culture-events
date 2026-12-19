@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巷里 · 文化活动</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/screen.css"></head><body>
+<header><nav><b>巷里 <i> / </i> 文化活动</b><span>江岸　JIANG’AN　 ·　24</span></nav></header>
+<main><div hidden id="assetError" role="alert">页面资源未载入，请检查与主办电脑的连接。<button onclick="location.reload()">重新加载</button></div><div id="msg" role="status" hidden></div>
+<button class="alt" id="retryLoad" hidden>重新连接本机工作台</button><div id="admin">
+<div class="row lead noprint"><h1 id="pageTitle">策划一场江岸活动</h1><select class="right" aria-label="选择本会话活动" id="recent"></select><a href="/?new=1" class="btn alt">新建活动</a></div>
+<div class="grid noprint" id="workspace">
+<div id="side">
+<section id="introCard"><h2>首次主办</h2><p>无需注册。发布后，本浏览器拥有管理权。请保留本站 Cookie，核验员从活动页单独授权。</p></section>
+<section id="editBox">
+<div class="row"><h2 id="editTitle">活动信息</h2><button id="back" class="alt right" hidden>返回现场</button></div>
+<form id="editor">
+<label>活动主题<input name="title" maxlength="20" placeholder="如街角速写、摄影或走读" required></label>
+<label>集合时间（主办地）<input id="date" name="date" type="datetime-local" required></label>
+<label>公开集合地点<input name="place" placeholder="街道、门牌或入口标志物" maxlength="32" required></label>
+<div class="pinRow"><button type="button" class="alt" id="pick" name="point">地图选点</button><small id="pinLabel">未标记 · 仅发布文字地址</small></div>
+<div class="pair"><label>名额 / 人<input name="cap" type="number" value="12" min="1" max="100" required></label><label>预算上限 / 元<input name="budget" type="number" value="120" min="1" max="100000" required></label></div>
+<div class="pair"><label>物料单价 / 元<input name="unit" type="number" min="0" max="100000"></label><label>场地等固定费 / 元<input name="extra" type="number" value="0" min="0" max="100000" required></label></div>
+<div class="pair"><label>在岗人数<input type="number" name="staff" min="1" max="50" value="3" required></label>
+<label>站内提醒<select name="delay"><option value="0">开场前 1 小时</option><option value="60">报名 1 分钟后</option><option value="12">报名 12 秒后</option></select></label></div>
+<details><summary>自定执行说明与宣传文案</summary><label>执行说明<textarea name="plan" maxlength="600" rows="4" placeholder="留空按主题生成"></textarea></label><label>宣传文案<textarea name="copy" maxlength="400" rows="4" placeholder="留空按主题生成"></textarea></label></details>
+<div id="mobileEstimate"></div><button id="create">生成方案与海报</button>
+<small id="publishNote">发布前请核对集合点和场地许可。发布后可下载海报。</small></form>
+</section>
+<section id="event" hidden>
+<div class="row"><span class="pill" id="version"></span><button class="alt right" id="edit">改期 / 编辑</button></div>
+<h2 id="heading"></h2><p id="time"></p>
+<div class="row"><a class="btn" id="url" target="_blank" rel="noopener">打开报名页</a><a id="download" class="btn alt">下载海报</a></div>
+<p id="publicPoint"></p><p id="link"></p><p id="guide"></p>
+<div class="row"><a class="btn alt" href="#people">报名与签到 ↓</a><a class="btn alt" href="#execution">执行方案 ↓</a></div>
+<img id="poster" alt="活动海报">
+</section>
+</div>
+<div id="desk">
+<section id="preview">
+<div id="mapSection"><div class="row"><h2>公开集合点</h2><span class="pill right">江岸周边 · 本地街道图</span></div>
+<div id="pickMap"></div></div>
+<span class="pill">发布前核算</span><h2 id="draftTitle"></h2>
+<div id="budgetBoard"></div>
+<article id="estimate" role="status"></article>
+<div class="row"><button class="alt" id="balance" hidden>补足预算</button><button class="alt" id="reduce" hidden>缩减名额</button><button class="alt" id="addStaff" hidden>补齐人手</button></div>
+<h3>人员与场地</h3><p id="crew"></p>
+<h3>90 分钟现场排期</h3><table id="draftAgenda"></table>
+<small>按每 12 人配 1 名助教估算，另配领队和带队老师。志愿人力暂按零成本，付费人员请计入固定费。场地、许可与天气需另行核对。</small></section>
+<section tabindex="-1" id="people" hidden>
+<div class="row"><h2>报名与签到</h2><button class="alt right" onclick="run(()=>loadAdmin())">刷新报名</button></div>
+<div id="metrics" class="three"></div><p id="counts" role="status"></p>
+<article id="steps"></article><p id="stale" role="status" hidden></p>
+<div class="row" id="lookup"><label>核对到场凭证<input id="search" placeholder="六位尾号或昵称" maxlength="20" autocomplete="off"></label>
+<label>处理进度<select id="filter"><option value="">全部报名</option><option value="ack">变更待确认</option><option value="pending">待投递</option><option value="sent">入箱未读</option><option value="waiting">待签到</option><option value="arrived">已到场</option></select></label></div>
+<small id="live"></small><div id="tickets"></div>
+<div id="early" hidden></div><p id="ratings"></p>
+<details id="inviteBox"><summary>授权独立核验席（可选）</summary>
+<p>在这台电脑的另一浏览器配置或独立隐私窗口打开下方地址。核验席只可按六位凭证查一人并签到，无法浏览名单、编辑活动或结束活动。</p>
+<p id="stationLink"></p><div class="row"><button id="invite" type="button" class="alt">生成一次性授权码</button><button id="revoke" type="button" class="alt" hidden>收回授权</button></div>
+<p id="grant"></p><output id="inviteCode"></output></details>
+<form id="end"><details id="finish"><summary>核对支出并结束活动</summary><label>实际支出 / 元<input type="number" min="0" max="1000000" step=".01" name="expense"></label>
+<label>匿名反馈（不含报名昵称）<textarea maxlength="200" name="feedback"></textarea></label>
+<p id="closing"></p><button>结束活动并生成小结</button></details></form>
+</section>
+<section id="execution" hidden><div class="row"><h2>执行方案</h2><button class="alt right" id="save">保存策划</button></div>
+<div id="plan"></div><div id="prep"></div><div id="schedule"></div><h3>宣传文案</h3><div id="copy" class="wrap"></div></section>
+</div></div><section id="summary" hidden></section></div>
+</main><footer></footer><script onerror="document.getElementById('assetError').hidden=false" src="/ui.js"></script><script onerror="document.getElementById('assetError').hidden=false" src="/map.js"></script><script onerror="document.getElementById('assetError').hidden=false" src="/host.js"></script></body></html>

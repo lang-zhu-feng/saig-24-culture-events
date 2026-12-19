@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>巷里 · 文化活动</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/screen.css"></head><body>
+<header><nav><b>巷里 <i> / </i> 文化活动</b><span>江岸　JIANG’AN　 ·　24</span></nav></header>
+<main><div hidden id="assetError" role="alert">页面资源未载入，请检查与主办电脑的连接。<button onclick="location.reload()">重新加载</button></div><div id="msg" role="status" hidden></div>
+<div id="guest">
+<section class="two">
+<div class="guestFlow">
+<div class="row"><span class="pill">活动报名 · 免注册</span><small class="right" id="guestStatus">载入中…</small></div>
+<h1 id="title"></h1><h3 id="where"></h3>
+<details id="directions" hidden><summary>集合点地图 · 测距与导航</summary><div id="guestMap"></div></details><small id="noPin" hidden>主办方尚未标点，请按文字地址到场。</small>
+<div id="journey"></div>
+<div id="connection" role="status"></div>
+<div id="change"></div>
+<form id="signup" hidden>
+<p id="intro"></p>
+<label>活动昵称<input maxlength="20" id="nick" placeholder="本场昵称，请勿填写联系方式" required></label>
+<label class="consent"><input type="checkbox" id="agree" required> 同意仅本场使用昵称、凭证和回执进行提醒、核验与统计。结束七天后清理明细。签到前可取消。</label>
+<button>确认报名</button>
+</form>
+<div id="inbox" aria-live="polite"></div>
+<details id="restoreBox" hidden><summary>已报名？用找回码转入本机</summary>
+<form id="restore"><label>本场专属找回码<input id="secret" type="password" maxlength="48" required autocomplete="off" placeholder="不是六位签到凭证"></label>
+<small>转入后原浏览器失去这张凭证。若未保存找回码，请用原浏览器打开活动。</small><button>找回我的报名</button></form></details>
+<details id="agenda"><summary>查看 90 分钟排期与活动介绍</summary><table></table><p class="wrap"></p></details>
+<details id="history" hidden><summary>提醒与变更记录</summary><div></div></details>
+<details id="backupBox" hidden><summary>换浏览器前保存找回码</summary>
+<p>仅本人保存，不要转发或投屏。转入新浏览器后失效，重新生成将替换旧码。</p>
+<button id="backup" class="alt">生成私密找回码</button><output id="recovery"></output></details>
+<div class="row foot"><button class="alt" id="sync">刷新状态</button><small id="synced">本页自动更新</small></div>
+<small>收藏此页，或在原浏览器重扫同一海报。提醒仅在站内查收，无微信、短信推送。时间按主办地。</small>
+</div>
+<img id="cover" alt="活动海报">
+</section></div></main><script onerror="document.getElementById('assetError').hidden=false" src="/ui.js"></script><script onerror="document.getElementById('assetError').hidden=false" src="/map.js"></script><script onerror="document.getElementById('assetError').hidden=false" src="/guest.js"></script></body></html>
